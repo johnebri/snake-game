@@ -1,0 +1,39 @@
+<!-- (Reference only, no changes needed) index.html -->
+<!-- Ensure style.css and script.js sit alongside this file -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Classic Snake</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hud">
+      <div class="scores">
+        <div>Score: <span id="score">0</span></div>
+        <div>High: <span id="high-score">0</span></div>
+      </div>
+      <div class="controls">
+        <button id="pause-btn">Pause</button>
+        <button id="restart-btn">Restart</button>
+      </div>
+    </header>
+    <div class="board-wrap">
+      <canvas id="game" width="500" height="500"></canvas>
+      <div id="overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 id="overlay-title">Game Over</h2>
+          <p id="overlay-subtitle">Press Enter to restart</p>
+          <button id="overlay-restart">Restart</button>
+        </div>
+      </div>
+    </div>
+    <footer class="help">
+      <p>Use Arrow Keys or WASD to move. Space to Pause/Resume. Enter to Restart.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

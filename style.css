@@ -1,0 +1,120 @@
+/* style.css */
+/* Theme tokens */
+:root {
+  --bg: #0f172a;          /* slate-900 */
+  --panel: #111827;       /* gray-900 */
+  --text: #e5e7eb;        /* gray-200 */
+  --muted: #9ca3af;       /* gray-400 */
+  --accent: #22c55e;      /* green-500 */
+  --accent-dark: #16a34a; /* green-600 */
+  --danger: #ef4444;      /* red-500 */
+}
+
+/* Base document styles */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  /* Subtle background gradient */
+  background: radial-gradient(1200px 800px at 20% 20%, #111827 0%, #0b1225 40%, #060a17 100%), var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Layout wrapper */
+.container {
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 16px;
+}
+
+/* HUD (scores + controls) */
+.hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.scores {
+  display: flex;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+}
+button {
+  background: #1f2937;
+  border: 1px solid #334155;
+  color: var(--text);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: #243244; }
+button:active { transform: translateY(1px); }
+
+/* Board container */
+.board-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+/* Game canvas with a light grid texture */
+canvas#game {
+  width: 500px;
+  height: 500px;
+  background:
+    linear-gradient(45deg, rgba(255,255,255,0.04) 0 50%, transparent 50% 100%) 0 0 / 40px 40px,
+    linear-gradient(135deg, rgba(255,255,255,0.03) 0 50%, transparent 50% 100%) 0 0 / 40px 40px,
+    #0b1220;
+  border: 1px solid #1f2a44;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+
+/* Pause/game-over overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(2px);
+}
+.overlay.hidden { display: none; }
+.overlay-card {
+  background: var(--panel);
+  border: 1px solid #2b3447;
+  padding: 20px 24px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 260px;
+}
+.overlay-card h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+.overlay-card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+/* Controls hint */
+.help {
+  margin-top: 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Responsive sizing for small screens */
+@media (max-width: 560px) {
+  canvas#game {
+    width: 92vw;
+    height: 92vw;
+  }
+}
